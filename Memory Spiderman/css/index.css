@@ -1,0 +1,175 @@
+* {
+    margin: 0; /*pas de marge externe */
+    padding: 0; /*pas de marge interne */
+    box-sizing: border-box; /*pas de déformation si marge interne */
+}
+
+body {
+    width: 100vw; /* largeur totale de l'écran */
+    height: 100vh; /* hauteur totale de l'écran */
+    padding: 15px; /* marge interne */
+    overflow: hidden; /* pas de scroll */
+    /**/
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: black;
+    /**/
+    display: grid; /* faire une grille */
+    grid-template-columns: 1fr; /* 1 colonne */
+    grid-template-rows: auto 1fr auto;/* 3 lignes */
+    gap: 15px; /* goutière */
+    background : url(../src/img/fond_debut.jpg);
+    background-position: center;
+    background-size: 150%;
+    background-repeat: no-repeat;
+
+}
+header {
+    justify-self: center; /* se centrer dans la case de la grille */
+    /**/
+    display: flex; /* éléments côte à côte*/
+    justify-content: center; /* et centrés */
+    gap: 20px; /* goutière */
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: black;
+}
+
+
+.card-info {
+    padding: 4px 8px 1px 8px; /* marge interne (haut, droite, bas, gauche) */
+    font-size: 2vw; /* taille de typo */
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: black;
+}
+
+main {
+justify-self: center; /* centrer horizontalement dans la case */
+align-self: center; /* centrer verticalement dans la case */
+/**/
+display: grid; /* faire une grille */
+grid-template-columns: repeat(6, auto); /* 5 colonnes */
+grid-template-rows: auto auto; /* 2lignes */
+gap: 10px; /* goutière */
+}
+
+.card {
+    width: 10vw; /* largeur */
+    aspect-ratio: 3/4; /* ratio d'aspect (basé sur la largeur */
+    /**/
+    perspective: 1000px; /* effet de perspective */
+    /**/
+    cursor: pointer; /* changer le curseur */
+    /**/
+    transition: transform 250ms; /* animation de changement des propriétés*/
+}
+
+.card:hover {
+    transform-origin: center; /* point de pivot centré */
+    transform: scale(103%) translateY(-3px) rotate(360deg); /* triple*/
+    z-index: 99; /* mettre au dessus des autres éléments */
+}
+
+
+.card-wrapper {
+ position: relative; /* devient un point de repère */
+ width: 100%; /* largeur */
+ height: 100%; /* hauteur */
+ /**/
+ transition: transform 0.8s; /* animation de changement des propriétés*/
+ transform-style: preserve-3d; /* garder l'effet de 3D en animation */
+}
+
+.card.returned {
+    user-select: none; /* pas sélectionnable */
+    pointer-events: none; /* pas cliquable */
+}
+.card.returned .card-wrapper{
+    transform: rotateY(180deg); /* transformation de rotation */
+}
+
+.card-back,
+.card-front {
+    position: absolute; /* se place par rapport à un point de repère */
+    width: 100%; /* largeur */
+    height: 100%; /* hauteur */
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden; /* envers invisible (comme en 3D) */
+    /**/
+    border: 2px solid whitesmoke; /* brodure en trait continu de couleur */
+    border-radius: 15px; /* bord arrondi */
+    overflow: hidden; /* masquer le scroll */
+}
+.card-front {
+    transform: rotateY(180deg);
+}
+
+.card img {
+ display: block;
+ width: 100%; /* largeur */
+ height: 100%; /* hauteur */
+}
+
+footer {
+    justify-self: center; /* centrer dans la case*/
+}
+
+button {
+    padding: 4px 8px; /* marge interne, haut/bas et gauche/droite */
+    text-transform: uppercase; /* texte en capitale */
+    font-size: 1vw;
+    font-family: 'Times New Roman', Times, serif;
+    border-radius: 15px; /* bord arrondi */
+    border: none; /* pas de bordure */
+    color: whitesmoke; /* couleur du texte */
+    background-color: darkred; /* couleur du fond */
+    /**/
+    cursor: pointer; /* curseur */
+    width: 6vw;
+    height: 3vw;
+}
+
+#winpopup {
+    position: fixed; /* sortir du flux */
+    top: 50vh; /* position en Y */
+    left: 50vw; /* position en X */
+    transform: translate(-50%, -50%); /* ajustement de calage */
+    /**/
+    padding: 30px; /* marge interne */
+    background-color: white; /* couleur de fond */
+    border: 2px solid black; /* bordure */
+    border-radius: 10px; /* bordure arrondi */
+    /**/
+    text-align: center; /* texte centré */
+    font-size: 2vw;
+    font-family: 'Courier New', Courier, monospace;
+    color: black;
+    font-weight: bold;
+    font-style: normal;
+    text-transform: none;
+    /**/
+    z-index: 100; /* passer au dessus de tout les éléments */
+}
+
+#winpopup.hidden {
+    display: none; /* ne pas afficher */
+}
+#winpopup video {
+    display: block; /* la vidéo est traitée comme une boite */
+    width: 200px; /**/
+    height: 200px; /**/
+    margin: 0 auto; /* centrer horizontalement */
+    clip-path:polygon(45% at 50% 50%); /* masquage circulaire */
+    /**/
+    object-fit: cover; /* la vidéo occupe toute la boite */
+    object-position: center; /* la vidéo esr centrée en X Y */
+}
+
+#winpopup em {
+    text-transform: none; /**/
+    font-size: 1.5vw;
+    font-family:'Courier New', Courier, monospace; 
+    color: black;
+}
+
